@@ -12,6 +12,9 @@ return { -- Highlight, edit, and navigate code
   config = function(_, opts)
     local treesitter = require 'nvim-treesitter'
     treesitter.setup()
+
+    -- There is no jsonl parser; the json grammar handles multiple top-level values.
+    vim.treesitter.language.register('json', 'jsonl')
     treesitter.install {
       'bash',
       'c',
@@ -38,6 +41,7 @@ return { -- Highlight, edit, and navigate code
         'go',
         'html',
         'json',
+        'jsonl',
         'lua',
         'luadoc',
         'markdown',
