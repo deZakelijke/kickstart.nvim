@@ -86,6 +86,15 @@ require('lazy').setup({
       lazy = '💤 ',
     },
   },
+  performance = {
+    rtp = {
+      -- lazy.nvim resets the runtimepath, which drops the distro's bundled
+      -- treesitter parsers (e.g. vimdoc, needed by :helptags). Keep them.
+      paths = vim.tbl_filter(function(p)
+        return p:match '/lib/[^,]*/nvim$' ~= nil
+      end, vim.opt.rtp:get()),
+    },
+  },
 })
 
 -- The line beneath this is called `modeline`. See `:help modeline`
