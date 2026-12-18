@@ -93,6 +93,12 @@ vim.g.maplocalleader = ' '
 -- Set to true if you have a Nerd Font installed and selected in the terminal
 vim.g.have_nerd_font = true
 
+-- Use the dedicated Python venv created by dotfiles/scripts/python_setup.sh (has pynvim)
+local nvim_python = vim.fn.expand '~/.local/share/nvim-py/bin/python'
+if vim.fn.executable(nvim_python) == 1 then
+  vim.g.python3_host_prog = nvim_python
+end
+
 -- [[ Setting options ]]
 require 'options'
 
