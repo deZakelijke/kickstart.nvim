@@ -8,7 +8,12 @@ return { -- Collection of various small independent plugins/modules
     --  - va)  - [V]isually select [A]round [)]paren
     --  - yinq - [Y]ank [I]nside [N]ext [']quote
     --  - ci'  - [C]hange [I]nside [']quote
-    require('mini.ai').setup { n_lines = 500 }
+    --  - ciN) - [C]hange [I]nside previous [N] [)]paren (like n/N for search)
+    -- 'al'/'il' are left free for the treesitter loop textobjects.
+    require('mini.ai').setup {
+      n_lines = 500,
+      mappings = { around_last = 'aN', inside_last = 'iN' },
+    }
 
     -- Add/delete/replace surroundings (brackets, quotes, etc.)
     --
