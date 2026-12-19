@@ -216,18 +216,19 @@ return { -- LSP Configuration & Plugins
     })
     require('mason-tool-installer').setup { ensure_installed = ensure_installed }
 
-    require('mason-lspconfig').setup {
-      handlers = {
-        function(server_name)
-          local server = servers[server_name] or {}
-          -- This handles overriding only values explicitly passed
-          -- by the server configuration above. Useful when disabling
-          -- certain features of an LSP (for example, turning off formatting for tsserver)
-          server.capabilities = vim.tbl_deep_extend('force', {}, capabilities, server.capabilities or {})
-          require('lspconfig')[server_name].setup(server)
-        end,
-      },
-    }
+    -- Apply the cmp capabilities to every server, then layer the per-server overrides
+    -- from `servers` on top. vim.lsp.config deep-merges these onto nvim-lspconfig's
+    -- `lsp/<name>.lua` defaults.
+    vim.lsp.config('*', { capabilities = capabilities })
+    for name, cfg in pairs(servers) do
+      if next(cfg) then
+        vim.lsp.config(name, cfg)
+      end
+    end
+
+    -- mason-lspconfig v2 enables every Mason-installed server via vim.lsp.enable()
+    -- (automatic_enable defaults to true). It no longer supports `handlers`.
+    require('mason-lspconfig').setup {}
   end,
 }
 -- vim: ts=2 sts=2 sw=2 et
