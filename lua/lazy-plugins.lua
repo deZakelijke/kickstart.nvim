@@ -51,13 +51,13 @@ require('lazy').setup({
 
   require 'kickstart.plugins.lazygit',
 
-
   require 'kickstart.plugins.copilot',
-
 
   require 'kickstart.plugins.sidekick',
 
   require 'kickstart.plugins.oil',
+
+  require 'kickstart.plugins.render-markdown',
 
   require 'kickstart.plugins.vim-pydocstring',
 
